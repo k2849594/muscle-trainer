@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Тренер по мышцам</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#b5261e">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Тренер"></head>
+<body><div id="app"><main>
+<section id="body" class="tab on" aria-label="Тело">
+ <div id="stage"><canvas id="cv" tabindex="0" aria-label="3D-модель мышц. Коснитесь мышцы, чтобы выбрать её. Мышцы также можно найти поиском."></canvas>
+  <div id="load"><h1>Выберите мышцу</h1><p class="s" id="loadt">Загружаю тело</p><i><b id="loadb"></b></i></div></div>
+ <div class="top"><div class="search"><svg class="i"><use href="#i-find"/></svg><input id="q" type="search" placeholder="Найти мышцу или упражнение" autocomplete="off" aria-label="Поиск"><div class="res" id="res" hidden></div></div></div>
+ <div class="side" id="side"></div>
+ <div id="sheet"><button id="grab" aria-label="Развернуть или свернуть панель"></button><div id="sbody"></div></div>
+</section>
+<section id="plan" class="tab" aria-label="Тренировки"></section>
+<section id="food" class="tab" aria-label="Питание"></section>
+<section id="inbody" class="tab" aria-label="InBody"></section>
+<section id="profile" class="tab" aria-label="Профиль"></section>
+</main><nav id="nav"></nav></div>
+<div id="over" role="dialog" aria-modal="true"></div><div id="rest" role="timer"></div><div id="toast" role="status"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="M5 10c2-1.5 4.500-2 7-2s5 .5 7 2M9 8.500V21M15 8.500V21M9 15h6"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><path d="M2.500 10v4M6 7v10M18 7v10M21.500 10v4M6 12h12"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v7a2.500 2.500 0 0 1-5 0V3M4.500 12.500V21M17 21v-7M17 14c-3 0-4-3-4-6s1.500-5 4-5z"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol>
+<symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.500 4-6.500 8-6.500s7.500 2 8 6.500"/></symbol>
+<symbol id="i-turn" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></symbol>
+<symbol id="i-deep" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+</svg>
+<script>
+window.OFFLINE={state:''};(async()=>{const say=s=>{OFFLINE.state=s;dispatchEvent(new Event('offstate'))};
+try{OFFLINE.fresh=!navigator.serviceWorker.controller;const r=await navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.();
+const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='redundant')say('bad')});
+await navigator.serviceWorker.ready;say('ok')}catch(e){console.warn(e);say(navigator.serviceWorker?.controller?'ok':'bad')}})()</script>
+<script type="module" src="app.js"></script></body></html>
